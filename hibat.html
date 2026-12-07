@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hibat — manufacturer and supplier of Bond It products and professional construction solutions.">
+  <title>Hibat | Bond It Manufacturer & Supplier</title>
+  <style>
+    :root{
+      --navy:#10243a; --blue:#1769aa; --blue2:#2388cf; --gold:#f3b52b;
+      --ink:#172536; --muted:#657487; --pale:#f3f7fb; --white:#fff;
+      --line:#e2e9f0; --radius:18px; --shadow:0 18px 50px rgba(16,36,58,.10);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.6;background:#fff}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .container{width:min(1160px, calc(100% - 40px));margin:auto}
+    .topbar{background:var(--navy);color:#dce8f3;font-size:13px}
+    .topbar .container{display:flex;justify-content:space-between;gap:15px;padding:9px 0;flex-wrap:wrap}
+    .topbar a{color:#fff}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:11px;font-size:25px;font-weight:800;letter-spacing:-1px;color:var(--navy)}
+    .brand-mark{width:42px;height:42px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:900;font-size:21px;box-shadow:0 7px 18px #1769aa35}
+    .brand small{display:block;font-size:9px;letter-spacing:2.2px;color:var(--muted);font-weight:700;margin-top:-5px}
+    .navlinks{display:flex;align-items:center;gap:28px;font-size:14px;font-weight:700;color:#425267}
+    .navlinks a:hover{color:var(--blue)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:9px;padding:13px 20px;font-weight:700;cursor:pointer;transition:.2s}
+    .btn-primary{background:var(--blue);color:#fff;box-shadow:0 8px 20px #1769aa30}
+    .btn-primary:hover{background:#10568e;transform:translateY(-2px)}
+    .btn-light{background:#fff;color:var(--navy)}
+    .menu-btn{display:none;background:none;border:0;font-size:26px;color:var(--navy);cursor:pointer}
+    .hero{position:relative;overflow:hidden;background:linear-gradient(112deg,#0d2238 0%,#123d63 58%,#1769aa 100%);color:#fff}
+    .hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff18;border-radius:50%;width:520px;height:520px;right:-130px;top:-210px}
+    .hero:after{width:370px;height:370px;right:30px;top:-130px}
+    .hero-grid{min-height:570px;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:35px;padding:72px 0;position:relative;z-index:1}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:#f7c653;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+    .eyebrow:before{content:"";width:27px;height:2px;background:var(--gold)}
+    h1{font-size:clamp(42px,5.2vw,66px);line-height:1.06;letter-spacing:-2.4px;margin:20px 0}
+    h1 span{color:#f6c24c}
+    .hero p{font-size:17px;line-height:1.8;color:#d6e4f1;max-width:570px;margin:0 0 30px}
+    .hero-actions{display:flex;gap:13px;flex-wrap:wrap}
+    .hero-note{display:flex;gap:25px;margin-top:43px;color:#d6e4f1;font-size:13px;flex-wrap:wrap}
+    .hero-note strong{display:block;color:#fff;font-size:20px}
+    .hero-art{min-height:360px;display:grid;place-items:center;position:relative}
+    .product-stage{width:min(390px,100%);height:360px;position:relative;display:grid;place-items:center}
+    .stage-glow{position:absolute;width:300px;height:300px;border-radius:50%;background:#ffffff12;box-shadow:0 0 90px #ffffff18}
+    .bucket{position:relative;width:205px;height:245px;filter:drop-shadow(0 25px 25px #06162975);transform:rotate(-5deg)}
+    .bucket-lid{height:28px;background:linear-gradient(#f7f8fa,#aeb9c5);border-radius:10px 10px 5px 5px;border:3px solid #d8e0e8}
+    .bucket-body{height:210px;margin:0 8px;background:linear-gradient(90deg,#d9e0e7,#fff 24%,#e8edf2 78%,#b8c4cf);clip-path:polygon(0 0,100% 0,91% 100%,9% 100%);border-radius:0 0 22px 22px;display:flex;align-items:center;justify-content:center}
+    .bucket-label{width:100%;background:var(--blue);color:#fff;text-align:center;padding:18px 7px;transform:skewY(-2deg);box-shadow:0 7px 0 #0e4e7d}
+    .bucket-label b{display:block;font-size:27px;letter-spacing:2px}
+    .bucket-label span{display:block;font-size:10px;letter-spacing:2px;color:#ffdc7b;font-weight:800}
+    .floating-tag{position:absolute;background:#fff;color:var(--navy);padding:13px 17px;border-radius:12px;box-shadow:var(--shadow);font-size:12px;font-weight:800}
+    .floating-tag.one{top:34px;right:0}.floating-tag.two{bottom:35px;left:-5px}
+    .floating-tag span{display:block;color:var(--muted);font-size:10px;font-weight:500}
+    .trust-strip{background:#fff;border-bottom:1px solid var(--line)}
+    .trust-grid{display:grid;grid-template-columns:repeat(4,1fr);padding:24px 0;gap:15px}
+    .trust-item{display:flex;align-items:center;justify-content:center;gap:12px;color:#43546a;font-size:13px;font-weight:700}
+    .trust-icon{width:38px;height:38px;background:#eaf4fc;color:var(--blue);border-radius:11px;display:grid;place-items:center;font-size:18px}
+    section{padding:88px 0}
+    .section-head{text-align:center;max-width:680px;margin:0 auto 42px}
+    .section-head .eyebrow{justify-content:center;color:var(--blue)}
+    h2{font-size:clamp(30px,3.5vw,43px);line-height:1.15;letter-spacing:-1.3px;color:var(--navy);margin:13px 0}
+    .section-head p{color:var(--muted);margin:0}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+    .about-visual{min-height:390px;border-radius:24px;background:linear-gradient(145deg,#eaf3fb,#d6e7f5);position:relative;overflow:hidden;display:grid;place-items:center}
+    .about-visual:before{content:"";position:absolute;width:300px;height:300px;border:1px solid #1769aa35;border-radius:50%}
+    .about-card{position:relative;background:#fff;border-radius:18px;padding:30px;width:68%;box-shadow:var(--shadow);text-align:center}
+    .about-card .brand-mark{margin:0 auto 15px;width:60px;height:60px;font-size:28px}
+    .about-card strong{display:block;color:var(--navy);font-size:25px}
+    .about-card small{color:var(--muted);letter-spacing:1.5px}
+    .about-copy p{color:var(--muted)}
+    .check-list{list-style:none;padding:0;margin:25px 0;display:grid;gap:13px}
+    .check-list li{display:flex;gap:11px;align-items:flex-start;font-weight:700;color:#35475b}
+    .check{flex:none;width:22px;height:22px;border-radius:50%;background:#e5f5ed;color:#16945b;display:grid;place-items:center;font-size:13px}
+    .products{background:var(--pale)}
+    .product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .product-card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.25s}
+    .product-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+    .product-image{height:190px;background:linear-gradient(140deg,#e9f3fb,#d5e6f4);display:grid;place-items:center;position:relative;overflow:hidden}
+    .product-image:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #1769aa28;border-radius:50%}
+    .mini-pack{position:relative;z-index:1;width:105px;height:125px;background:linear-gradient(90deg,#c9d2dc,#fff 25%,#e4eaf0);border-radius:8px 8px 17px 17px;box-shadow:0 15px 20px #183b5c25;display:flex;align-items:center}
+    .mini-pack:before{content:"";position:absolute;top:-10px;left:-4px;width:113px;height:15px;border-radius:5px;background:#f8fafc;border:1px solid #bdc9d4}
+    .mini-label{width:100%;background:var(--blue);padding:12px 4px;color:white;text-align:center;font-weight:900;font-size:13px;letter-spacing:1px}
+    .mini-label small{display:block;color:#ffda75;font-size:7px;letter-spacing:1px}
+    .product-info{padding:22px}
+    .product-info h3{margin:0 0 8px;color:var(--navy);font-size:19px}
+    .product-info p{color:var(--muted);font-size:14px;margin:0 0 17px}
+    .text-link{color:var(--blue);font-weight:800;font-size:13px}
+    .applications-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .application{padding:25px 20px;border:1px solid var(--line);border-radius:14px}
+    .application .app-icon{font-size:25px;margin-bottom:13px}
+    .application h3{font-size:16px;color:var(--navy);margin:0 0 7px}
+    .application p{font-size:13px;color:var(--muted);margin:0}
+    .cta{padding:0 0 88px}
+    .cta-panel{background:linear-gradient(110deg,var(--navy),#1769aa);border-radius:22px;padding:45px 50px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:25px}
+    .cta-panel h2{color:#fff;margin:0 0 8px;font-size:32px}
+    .cta-panel p{margin:0;color:#d4e4f2}
+    .contact{background:#f5f8fb}
+    .contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:55px}
+    .contact-details h2{margin-top:0}
+    .contact-details p{color:var(--muted)}
+    .contact-line{display:flex;gap:14px;margin:22px 0;align-items:flex-start}
+    .contact-line .trust-icon{flex:none}
+    .contact-line strong{display:block;color:var(--navy)}
+    .contact-line span{font-size:14px;color:var(--muted)}
+    form{background:#fff;padding:30px;border-radius:18px;box-shadow:0 8px 30px #10243a0b;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .field{display:grid;gap:7px}
+    .field.full{grid-column:1/-1}
+    label{font-size:12px;font-weight:800;color:#43546a}
+    input,textarea,select{width:100%;border:1px solid #dce5ed;border-radius:8px;padding:13px 14px;font:inherit;font-size:14px;outline:none;background:#fff}
+    input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1769aa16}
+    textarea{resize:vertical;min-height:110px}
+    footer{background:#0b1c2d;color:#d1deea;padding:35px 0}
+    .footer-row{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+    footer .brand{color:#fff}footer .brand small{color:#aab9c8}
+    footer p{font-size:12px;color:#9eafbf;margin:8px 0 0}
+    .footer-links{display:flex;gap:22px;font-size:13px}
+    .copyright{border-top:1px solid #ffffff1b;margin-top:25px;padding-top:18px;font-size:12px;color:#8fa2b5}
+    .toast{position:fixed;bottom:22px;right:22px;background:var(--navy);color:#fff;padding:14px 18px;border-radius:10px;box-shadow:var(--shadow);display:none;z-index:50}
+    @media(max-width:850px){
+      .navlinks{display:none;position:absolute;top:78px;left:0;right:0;background:#fff;padding:20px;width:100%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:18px}
+      .navlinks.open{display:flex}.menu-btn{display:block}.nav>.btn{display:none}
+      .hero-grid{grid-template-columns:1fr;padding:65px 0 45px}.hero-art{min-height:310px}
+      .trust-grid{grid-template-columns:repeat(2,1fr)}.about-grid{grid-template-columns:1fr;gap:35px}
+      .product-grid{grid-template-columns:repeat(2,1fr)}.applications-grid{grid-template-columns:repeat(2,1fr)}
+      .contact-grid{grid-template-columns:1fr;gap:30px}
+    }
+    @media(max-width:560px){
+      .container{width:min(100% - 30px,1160px)}.topbar .container{font-size:11px}
+      .nav{height:68px}.navlinks{top:68px}.brand{font-size:22px}
+      h1{letter-spacing:-1.5px}.hero-grid{min-height:0}.hero-note{gap:18px}
+      section{padding:65px 0}.trust-grid{gap:18px 8px}.trust-item{justify-content:flex-start;font-size:11px}
+      .product-grid{grid-template-columns:1fr}.applications-grid{grid-template-columns:1fr 1fr}
+      .cta-panel{padding:30px 24px;align-items:flex-start;flex-direction:column}.cta-panel h2{font-size:27px}
+      form{grid-template-columns:1fr;padding:22px}.field.full{grid-column:auto}
+      .footer-row{align-items:flex-start;flex-direction:column}.footer-links{flex-wrap:wrap}
+      .about-visual{min-height:300px}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <span>Reliable construction solutions. Built on quality.</span>
+      <span>Product enquiries: <a href="#contact">Contact Hibat</a></span>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Hibat home">
+        <span class="brand-mark">H</span><span>HIBAT<small>BUILDING SOLUTIONS</small></span>
+      </a>
+      <nav class="navlinks" id="navlinks">
+        <a href="#home">Home</a><a href="#about">About Us</a><a href="#products">Products</a>
+        <a href="#applications">Applications</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn-primary" href="#contact">Enquire Now</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Manufacturer & Supplier</div>
+          <h1>Strong bonds.<br><span>Stronger builds.</span></h1>
+          <p>Hibat delivers dependable Bond It products and construction solutions for professionals, contractors and businesses. Quality materials, reliable supply and service you can count on.</p>
+          <div class="hero-actions">
+            <a class="btn btn-light" href="#products">Explore Products</a>
+            <a class="btn" style="border:1px solid #ffffff70;color:#fff" href="#contact">Talk to Our Team</a>
+          </div>
+          <div class="hero-note">
+            <div><strong>Quality</strong>Product-focused approach</div>
+            <div><strong>Reliable</strong>Supply and support</div>
+            <div><strong>Professional</strong>Project solutions</div>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Illustration of a Bond It product container">
+          <div class="product-stage">
+            <div class="stage-glow"></div>
+            <div class="bucket">
+              <div class="bucket-lid"></div>
+              <div class="bucket-body"><div class="bucket-label"><b>BOND IT</b><span>BUILDING SOLUTIONS</span></div></div>
+            </div>
+            <div class="floating-tag one">Built for professionals<span>Dependable product quality</span></div>
+            <div class="floating-tag two">HIBAT <span>Manufacturer & Supplier</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-strip">
+      <div class="container trust-grid">
+        <div class="trust-item"><span class="trust-icon">✓</span>Quality-focused products</div>
+        <div class="trust-item"><span class="trust-icon">▣</span>Reliable supply</div>
+        <div class="trust-item"><span class="trust-icon">⌂</span>Construction solutions</div>
+        <div class="trust-item"><span class="trust-icon">✆</span>Customer support</div>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div class="about-visual">
+          <div class="about-card">
+            <div class="brand-mark">H</div>
+            <strong>HIBAT</strong>
+            <small>BUILDING SOLUTIONS</small>
+            <p style="font-size:13px;color:#657487;margin:15px 0 0">Your partner for dependable Bond It products.</p>
+          </div>
+        </div>
+        <div class="about-copy">
+          <div class="eyebrow">Who We Are</div>
+          <h2>A dependable partner for every project.</h2>
+          <p>Hibat is a manufacturer and supplier of Bond It products, focused on helping customers source dependable materials for construction and related applications.</p>
+          <p>We believe good projects begin with the right products and a supplier who understands the importance of quality, consistency and timely service.</p>
+          <ul class="check-list">
+            <li><span class="check">✓</span>Focus on product quality and consistency</li>
+            <li><span class="check">✓</span>Supply support for trade and project requirements</li>
+            <li><span class="check">✓</span>Customer-first service and product guidance</li>
+          </ul>
+          <a class="btn btn-primary" href="#contact">Connect With Hibat</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="products" id="products">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Our Products</div>
+          <h2>Bond It product range</h2>
+          <p>Explore our product categories. Contact our team for product specifications, availability and bulk supply enquiries.</p>
+        </div>
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="product-image"><div class="mini-pack"><div class="mini-label">BOND IT<small>PRODUCT RANGE</small></div></div></div>
+            <div class="product-info"><h3>Bonding Solutions</h3><p>Products designed to support bonding requirements across suitable building applications.</p><a class="text-link" href="#contact" data-product="Bonding Solutions">Enquire about this product →</a></div>
+          </article>
+          <article class="product-card">
+            <div class="product-image"><div class="mini-pack"><div class="mini-label">BOND IT<small>PRODUCT RANGE</small></div></div></div>
+            <div class="product-info"><h3>Construction Chemicals</h3><p>Specialist products for construction, installation and finishing requirements.</p><a class="text-link" href="#contact" data-product="Construction Chemicals">Enquire about this product →</a></div>
+          </article>
+          <article class="product-card">
+            <div class="product-image"><div class="mini-pack"><div class="mini-label">BOND IT<small>PRODUCT RANGE</small></div></div></div>
+            <div class="product-info"><h3>Project Supply</h3><p>Product sourcing and supply support for contractors, dealers and project buyers.</p><a class="text-link" href="#contact" data-product="Project Supply">Enquire about this product →</a></div>
+          </article>
+        </div>
+        <p style="text-align:center;color:#7b8998;font-size:12px;margin:25px 0 0">Product categories shown are illustrative. Add your confirmed Bond It product names and specifications before publishing.</p>
+      </div>
+    </section>
+
+    <section id="applications">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Where We Help</div>
+          <h2>Supporting work at every stage</h2>
+          <p>We work to make product sourcing straightforward for the people who build, install and deliver.</p>
+        </div>
+        <div class="applications-grid">
+          <div class="application"><div class="app-icon">🏗️</div><h3>Construction</h3><p>Materials and product support for construction work.</p></div>
+          <div class="application"><div class="app-icon">🧰</div><h3>Contractors</h3><p>Practical supply support for professional teams.</p></div>
+          <div class="application"><div class="app-icon">🏢</div><h3>Dealers & Traders</h3><p>Enquiries for regular and bulk product requirements.</p></div>
+          <div class="application"><div class="app-icon">📐</div><h3>Project Buyers</h3><p>Discuss product needs for upcoming projects.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container cta">
+      <div class="cta-panel">
+        <div><h2>Looking for Bond It products?</h2><p>Tell us what you need. Our team will be happy to assist with your enquiry.</p></div>
+        <a class="btn btn-light" href="#contact">Request a Quote →</a>
+      </div>
+    </div>
+
+    <section class="contact" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-details">
+          <div class="eyebrow">Get In Touch</div>
+          <h2>Let's discuss your requirement.</h2>
+          <p>For product details, pricing, availability or bulk orders, send Hibat an enquiry.</p>
+          <div class="contact-line"><span class="trust-icon">✉</span><div><strong>Email</strong><span> Add your official email address</span></div></div>
+          <div class="contact-line"><span class="trust-icon">☎</span><div><strong>Phone</strong><span> Add your customer care number</span></div></div>
+          <div class="contact-line"><span class="trust-icon">⌖</span><div><strong>Address</strong><span> Add your business address</span></div></div>
+        </div>
+        <form id="enquiryForm">
+          <div class="field"><label for="name">Your Name *</label><input id="name" name="name" required placeholder="Enter your name"></div>
+          <div class="field"><label for="company">Company</label><input id="company" name="company" placeholder="Company name"></div>
+          <div class="field"><label for="email">Email Address *</label><input id="email" name="email" type="email" required placeholder="you@example.com"></div>
+          <div class="field"><label for="phone">Phone Number *</label><input id="phone" name="phone" type="tel" required placeholder="Your contact number"></div>
+          <div class="field full"><label for="interest">Product / Enquiry</label><select id="interest" name="interest"><option value="">Select an enquiry type</option><option>Bonding Solutions</option><option>Construction Chemicals</option><option>Project Supply</option><option>Other</option></select></div>
+          <div class="field full"><label for="message">Message *</label><textarea id="message" name="message" required placeholder="Tell us about your requirement"></textarea></div>
+          <div class="field full"><button class="btn btn-primary" type="submit">Send Enquiry →</button><small style="color:#7b8998">This demo form opens your email app. Set your official email in the JavaScript below.</small></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-row">
+        <div><a class="brand" href="#home"><span class="brand-mark">H</span><span>HIBAT<small>BUILDING SOLUTIONS</small></span></a><p>Manufacturer & supplier of Bond It products.</p></div>
+        <div class="footer-links"><a href="#about">About</a><a href="#products">Products</a><a href="#contact">Contact</a></div>
+      </div>
+      <div class="copyright">© <span id="year"></span> Hibat. All rights reserved.</div>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    // Replace this with Hibat's official email address before publishing.
+    const BUSINESS_EMAIL = "YOUR_EMAIL@example.com";
+
+    const menuBtn = document.getElementById("menuBtn");
+    const navlinks = document.getElementById("navlinks");
+    menuBtn.addEventListener("click", () => {
+      const open = navlinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(open));
+      menuBtn.textContent = open ? "×" : "☰";
+    });
+    navlinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      navlinks.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.textContent = "☰";
+    }));
+
+    document.querySelectorAll("[data-product]").forEach(link => {
+      link.addEventListener("click", () => {
+        document.getElementById("interest").value = link.dataset.product;
+      });
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const toast = document.getElementById("toast");
+    document.getElementById("enquiryForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const data = new FormData(event.currentTarget);
+      if (BUSINESS_EMAIL === "YOUR_EMAIL@example.com") {
+        toast.textContent = "Please add Hibat's official email address in the website code first.";
+        toast.style.display = "block";
+        setTimeout(() => toast.style.display = "none", 4500);
+        return;
+      }
+      const subject = encodeURIComponent("Website enquiry from " + data.get("name"));
+      const body = encodeURIComponent(
+        "Name: " + data.get("name") + "\nCompany: " + data.get("company") +
+        "\nEmail: " + data.get("email") + "\nPhone: " + data.get("phone") +
+        "\nProduct: " + data.get("interest") + "\n\nMessage:\n" + data.get("message")
+      );
+      window.location.href = `mailto:${BUSINESS_EMAIL}?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
